@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolução de desafio "Paises" para 2iBi</title>
+    <link rel="stylesheet" href="./recursos/icons/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="./estilos.css">
+</head>
+<body>
+    <div class="container">
+<header>
+        <div class="logo-container">
+            <a href="" class="logo">
+                <i class="bi bi-globe"></i>
+                <span>Países</span>
+            </a>
+        </div>
+        <div class="busca-form-container">
+            <input type="text" id="buscaInput" class="busca-input" placeholder="Pesquisar por país, capital, região... " onkeyup="filtrarPaises()">
+            <i class="bi bi-search busca-icon"></i>
+        </div>
+    </header>
+    <main>
+        <div class="accoes">
+            <!--Botão adcionar-->
+            <button class="botao botao-adcionar-novo-pais" onclick="abrirCriarNovoPaisModal()">
+                <i class="bi bi-plus-circle"></i>
+                Criar Novo País
+            </button>
+            <!-- Botão ordenar-->
+            <button class="botao botao-ordernar-paises" onclick="abrirOdenarPaisesModal()">
+                <i class="bi bi-sort-down"></i>
+                Ordenar Países
+            </button>
+        </div>
+        <div class="lista-de-paises">
+            <h3>Lista de Países</h3>
+            <div class="tabela-container">
+                <table id="paisesTabela">
+                <thead>
+                    <tr>
+                        <th>País</th>
+                        <th>Capital</th>
+                        <th>Região</th>
+                        <th>Sub-região</th>
+                        <th style="text-align: right;">Área (km²)</th>
+                        <th style="text-align: center; cursor: default;">Acções</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaCorpo">
+                    <tr>
+                        <td data-label="País">Moçambique</td>
+                        <td data-label="Capital">Maputo</td>
+                        <td data-label="Região">África</td>
+                        <td data-label="Sub-região">África Austral</td>
+                        <td data-label="Área (km²)" class="area-col">801 590</td>
+                        <td data-label="Acções" class="accoes-col">
+                            <button class="botao botao-azul">
+                                <i class="bi bi-pencil"></i>
+                                Modificar
+                            </button>
+                            <button class="botao botao-vermelho" title="Apagar">
+                                <i class="bi bi-trash"></i>
+                                Apagar
+
+                            </button>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="País">Angola</td>
+                        <td data-label="Capital">Luanda</td>
+                        <td data-label="Região">África</td>
+                        <td data-label="Sub-região">África Central</td>
+                        <td data-label="Área (km²)" class="area-col">1 246 700</td>
+                        <td data-label="Acções" class="accoes-col">
+                            <button class="botao botao-azul">
+                                <i class="bi bi-pencil"></i>
+                                Modificar
+                            </button>
+                            <button class="botao botao-vermelho">
+                                <i class="bi bi-trash"></i>
+                                Apagar
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="País">Brasil</td>
+                        <td data-label="Capital">Brasília</td>
+                        <td data-label="Região">Américas</td>
+                        <td data-label="Sub-região">América do Sul</td>
+                        <td data-label="Área (km²)" class="area-col">8 515 767</td>
+                        <td data-label="Acções" class="accoes-col">
+                            <button class="botao botao-azul">
+                                <i class="bi bi-pencil"></i>
+                                Modificar
+                            </button>
+                            <button class="botao botao-vermelho">
+                                <i class="bi bi-trash"></i>
+                                Apagar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+            <div id="semResultados" class="sem-resultados">Nenhum registo encontrado.</div>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <p>Desafio resolvido por <span>Filipe Pinto Muianga</span> para 2iBi Software</p>
+    </footer>
+
+    <!-- Modal de Criação de um Novo País-->
+    <div class="modal-sombra" id="adcionarNovoPais" onclick="fecharModalDesfocada(event)">
+        <div class="modal">
+            <div class="modal-cabecalho">
+                <h3>Adcionar Novo País</h3>
+                <button class="modal-fechar" onclick="fecharCriarNovoPaisModal()">&times;</button>
+            </div>
+            <form id="AdcionarNovoPaisForm" onsubmit="gravarPais(event)">
+                <div class="modal-corpo">
+                    <div class="form-grupo">
+                        <label for="nome"> País *</label>
+                        <input type="text" id="nome" class="form-input" placeholder="Ex: Moçambique" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="capital">Capital *</label>
+                        <input type="text" id="capital" class="form-input" placeholder="Ex: Maputo" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="regiao">Região *</label>
+                        <input type="text" id="regiao" class="form-input" placeholder="Africa">
+                    </div>
+                    <div class="form-grupo">
+                        <label for="regiao">Sub-região *</label>
+                        <input type="text" id="subRegiao" class="form-input" placeholder="Africa Austral">
+                    </div>
+                    <div class="form-grupo">
+                        <label for="area">Área (km²) *</label>
+                        <input type="number" id="area" class="form-input" placeholder="801590">
+                    </div>
+                </div>
+                <div class="modal-rodape">
+                    <button type="button" class="botao botao-cancelar" onclick="fecharCriarNovoPaisModal()">Cancelar</button>
+                    <button type="submit" class="botao botao-gravar">Salvar País</button>
+                </div>
+            </form>
+        
+        </div>
+        
+    </div>
+    
+    <!-- Modal de Ordenação Países-->
+    <div class="modal-sombra" id="ordernarPaises" onclick="fecharModalDesfocada(event)">
+        <div class="modal">
+            <div class="modal-cabecalho">
+                <h3>Ordenar Países Por:</h3>
+                <button class="modal-fechar" onclick="fecharOrdenarPaisesModal()">&times;</button>
+            </div>
+            <form id="ordenarPaisesForm" onclick="ordenarPaises(event)">
+                <div class="modal-corpo">
+                    <div class="form-grupo">
+                        <label class="criterio-label">Critério:</label>
+                        <select id="criterio" class="criterio form-input">
+                            <option value="nome">País</option>
+                            <option value="capital">Capital</option>
+                            <option value="regiao">Região</option>
+                            <option value="subRegiao">Área (km²)</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label class="ordem-label">Ordem:</label>
+                        <select id="ordem" class="ordem form-input">
+                            <span class="ordem-label">Ordenar:</span>
+                            <option value="desc">Decrescente</option>
+                            <option value="asc">Crescente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-rodape">
+                    <button type="button" class="botao botao-cancelar" onclick="fecharOrdenarPaisesModal()">Cancelar</button>
+                    <button type="submit" class="botao botao-gravar">Ordenar Países</button>
+                </div>
+            </form>
+        </div>      
+    </div>
+    
+    </div>
+    
+    <script src="./scripts.js"></script>
+</body>
+</html>
